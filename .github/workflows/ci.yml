@@ -32,7 +32,9 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          # jsdom 30 -> undici 8 needs worker_threads.markAsUncloneable,
+          # which lands in Node 20.19 / 22.8. Pin to 22 LTS to guarantee it.
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
