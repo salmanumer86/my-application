@@ -31,10 +31,10 @@ const Crud = () => {
     setText('');
   };
 
-  // Delete
+  // Delete — a row in edit mode shows Save/Cancel instead of Delete, so the
+  // item being edited can never be the one deleted here.
   const deleteItem = (id) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
-    if (editingId === id) setEditingId(null);
   };
 
   // Update — enter edit mode
